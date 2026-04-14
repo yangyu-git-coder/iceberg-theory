@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内在动机 - 冰山理论</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#0a1628 0%,#0f2240 100%);color:#c8e0f8;padding:0}
+.header{text-align:center;padding:40px 20px 20px}
+.header h1{font-size:42px;color:#a0dcff;letter-spacing:4px;text-shadow:0 0 25px rgba(120,200,255,0.5)}
+.header p{font-size:14px;color:rgba(200,220,245,0.8);margin-top:8px}
+.container{max-width:800px;margin:20px auto;padding:0 20px 60px}
+.ask-box{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.25);border-radius:12px;padding:20px;margin-bottom:30px}
+.ask-box textarea{width:100%;min-height:80px;background:rgba(5,20,45,0.7);border:1px solid rgba(100,180,255,0.2);border-radius:8px;padding:12px;color:#c8e0f8;font-size:14px;font-family:inherit;resize:vertical;outline:none;transition:border 0.3s}
+.ask-box textarea:focus{border-color:rgba(100,180,255,0.5)}
+.ask-box textarea::placeholder{color:rgba(140,180,220,0.4)}
+.ask-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tag-hint{font-size:14px;color:rgba(170,210,240,0.65)}
+.ask-btn{padding:8px 24px;background:rgba(100,180,255,0.2);border:1px solid rgba(100,180,255,0.4);border-radius:6px;color:#a0dcff;font-size:14px;cursor:pointer;transition:all 0.3s}
+.ask-btn:hover{background:rgba(100,180,255,0.35);border-color:rgba(100,180,255,0.7)}
+.q-list{display:flex;flex-direction:column;gap:16px}
+.q-card{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.2);border-radius:10px;overflow:hidden;transition:border 0.3s}
+.q-card:hover{border-color:rgba(100,180,255,0.4)}
+.q-head{padding:16px 20px;cursor:pointer;display:flex;align-items:flex-start;gap:14px}
+.q-vote{display:flex;flex-direction:column;align-items:center;min-width:40px;padding-top:2px}
+.q-vote .num{font-size:28px;font-weight:bold;color:#a0dcff}
+.q-vote .label{font-size:13px;color:rgba(180,210,240,0.8)}
+.q-info{flex:1}
+.q-title{font-size:20px;color:#ffffff;font-weight:bold;margin-bottom:6px}
+.q-excerpt{font-size:16px;color:rgba(210,230,255,0.85);line-height:1.6}
+.q-meta{display:flex;gap:16px;margin-top:8px;font-size:14px;color:rgba(180,210,240,0.75)}
+.q-tag{display:inline-block;padding:2px 8px;background:rgba(100,180,255,0.1);border:1px solid rgba(100,180,255,0.2);border-radius:4px;font-size:13px;color:rgba(150,210,255,0.9)}
+.q-body{padding:0 20px 16px 74px;display:none}
+.q-body.open{display:block}
+.q-body p{font-size:17px;line-height:1.9;color:#e8f4ff}
+.answer-count{font-size:14px;color:rgba(130,200,255,0.7);margin-top:10px}
+.back-wrap{text-align:center;padding-bottom:40px}
+.back-btn{display:inline-block;padding:10px 30px;background:rgba(100,180,255,0.15);border:1px solid rgba(100,180,255,0.4);border-radius:8px;color:#a0dcff;font-size:15px;cursor:pointer;text-decoration:none;transition:all 0.3s;letter-spacing:2px}
+.back-btn:hover{background:rgba(100,180,255,0.3);border-color:rgba(100,180,255,0.7)}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>内在动机</h1>
+<p>源自内心深处的驱动力，而非外部奖惩，决定持久投入</p>
+</div>
+<div class="container">
+<div class="ask-box">
+<textarea id="questionInput" placeholder="提出一个关于内在动机的问题…"></textarea>
+<div class="ask-row">
+<span class="tag-hint">提问后将显示在下方列表</span>
+<button class="ask-btn" onclick="submitQuestion()">提问</button>
+</div>
+</div>
+<div class="q-list" id="qList">
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">11</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">最近刷抖音、小红书或者逛淘宝的时候，有没有哪个广告或者带货视频让你忍不住点了链接，甚至最后下单了？请具体讲讲是哪个，以及它哪里打动了你？</div>
+<div class="q-excerpt">你是被"种草"的那个人，还是能拆解"种草逻辑"的那个人？</div>
+<div class="q-meta"><span class="q-tag">消费洞察</span><span class="q-tag">主动思考</span><span>3 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的不是你买了什么，而是你有没有在"被打动"的瞬间产生自我觉察。大多数人只是被动消费，但具备内在驱动力的人会进一步思考：1）它打动的到底是需求还是欲望？2）文案/画面/节奏里哪个元素触发了我的行动？3）这套逻辑能不能迁移到我运营的产品上？能从"消费者视角"跳到"运营者视角"的人，说明你对这件事有发自内心的好奇和思考欲，这比任何技巧都珍贵。</p>
+<div class="answer-count">共 3 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">8</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">你有没有主动去"请教"过一位优秀的学长/学姐？有向他请教过什么问题，这对你的学习有帮助吗？</div>
+<div class="q-excerpt">主动向高手求教，是最被低估的内在驱动力——你做过吗？</div>
+<div class="q-meta"><span class="q-tag">主动学习</span><span class="q-tag">请教</span><span>2 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的是：你是否有"主动获取资源"的内在驱动力。大多数人遇到困难选择自己硬扛或直接放弃，而真正有内驱力的人会：1）识别出谁比自己强——找到对的人比找到答案更重要；2）克服"不好意思"的心理——主动请教不是示弱，而是高效学习的策略；3）把请教转化为行动——请教后真正去实践了，而不是听完就忘。如果你从没主动请教过，可能意味着你的学习还停留在"被动接受"阶段。</p>
+<div class="answer-count">共 2 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">5</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">内在动机可以培养吗？</div>
+<div class="q-excerpt">一开始没有热情，工作久了能产生内在动力吗？</div>
+<div class="q-meta"><span class="q-tag">培养</span><span class="q-tag">成长</span><span>2 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>可以。内在动机往往从"小胜利"中萌生：第一次独立打造出爆款、第一次通过数据分析找到别人没发现的机会、第一次收到海外买家的好评——这些成就感会逐渐转化为内在驱动力。关键是在初期不要排斥重复性工作，而是在其中找到可以优化和突破的点，让"做得更好"本身成为动力。</p>
+<div class="answer-count">共 2 条回答</div>
+</div>
+</div>
+</div>
+</div>
+<div class="back-wrap">
+<a class="back-btn" href="index.html">返回冰山</a>
+</div>
+<script>
+function toggleAnswer(head){var body=head.nextElementSibling;body.classList.toggle('open');}
+function submitQuestion(){var input=document.getElementById('questionInput');var text=input.value.trim();if(!text)return;var card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-head" onclick="toggleAnswer(this)"><div class="q-vote"><span class="num">0</span><span class="label">赞同</span></div><div class="q-info"><div class="q-title">'+text.replace(/</g,'&lt;')+'</div><div class="q-meta"><span class="q-tag">新提问</span><span>等待回答</span></div></div></div><div class="q-body"><p style="color:rgba(140,180,220,0.5)">暂无回答，期待你的见解…</p></div>';var list=document.getElementById('qList');list.insertBefore(card,list.firstChild);input.value='';}
+</script>
+</body>
+</html>

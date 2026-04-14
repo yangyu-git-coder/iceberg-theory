@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冰山理论 - 人物画像</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;font-family:"Microsoft YaHei",sans-serif;background:#0a1628}
+canvas{display:block}
+.info-panel{position:fixed;top:20px;left:50%;transform:translateX(-50%);text-align:center;z-index:10;pointer-events:none}
+.info-panel h1{font-size:36px;color:#ffffff;text-shadow:0 0 25px rgba(120,200,255,0.6);letter-spacing:4px}
+.info-panel p{font-size:18px;color:rgba(210,230,255,0.85);margin-top:8px}
+.tooltip{position:fixed;padding:14px 24px;background:rgba(10,22,40,0.95);border:1px solid rgba(100,180,255,0.4);border-radius:8px;color:#e8f4ff;font-size:17px;line-height:1.7;max-width:340px;pointer-events:none;opacity:0;transition:opacity 0.3s;z-index:20;box-shadow:0 4px 20px rgba(0,0,0,0.5)}
+.tooltip.visible{opacity:1}
+.tooltip .lt{font-size:18px;font-weight:bold;color:#a0dcff;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="info-panel"><h1>人物画像·跨境电商平台运营</h1><p>悬停探索冰山上下，发现隐藏的深层特质</p></div>
+<div class="tooltip" id="tip"><div class="lt" id="tipT"></div><div id="tipD"></div></div>
+<div style="position:fixed;top:80px;right:30px;z-index:10;pointer-events:none;text-align:right">
+<div style="font-size:22px;font-weight:bold;color:#a0dcff;margin-bottom:10px;letter-spacing:2px">洋芋王国</div>
+<div style="font-size:16px;color:rgba(210,230,255,0.9);line-height:2">
+<div><span style="color:#c0e0ff">组长：</span>徐秋粉</div>
+<div><span style="color:#c0e0ff">组员：</span>朱智贤</div>
+<div style="padding-left:42px">戴文灏</div>
+<div style="padding-left:42px">钟玉</div>
+<div style="padding-left:42px">罗迈</div>
+<div style="padding-left:42px">张明娜</div>
+<div style="padding-left:42px">黄益琳</div>
+</div>
+</div>
+<canvas id="cv"></canvas>
+<script>
+var cv=document.getElementById("cv"),cx=cv.getContext("2d"),tip=document.getElementById("tip"),tipT=document.getElementById("tipT"),tipD=document.getElementById("tipD");
+var W,H,WL,mx=-999,my=-999,t=0;
+var pageMap={"基本背景":"basic-background.html","专业知识":"professional-knowledge.html","硬技能":"hard-skills.html","工作经历":"work-experience.html","性格特质":"personality-traits.html","职业价值观":"career-values.html","内在动机":"intrinsic-motivation.html","思维能力":"thinking-ability.html","底层素养":"core-literacy.html","潜力特质":"potential-traits.html"};
+var abv=[{t:"基本背景",d:"学历、年龄、籍贯等基础信息，是简历上最直观的部分",r:65},{t:"专业知识",d:"所在领域的理论体系与知识储备，可通过证书与成绩体现",r:55},{t:"硬技能",d:"可量化、可认证的具体技能，如编程语言、工具操作等",r:55},{t:"工作经历",d:"过往的岗位、项目与职责，体现经验积累与职业轨迹",r:60}];
+var blw=[{t:"性格特质",d:"稳定的行为倾向与个性特征，如外向、严谨、开放等",r:70},{t:"职业价值观",d:"对工作意义与职业发展的核心判断标准，驱动职业选择",r:70},{t:"内在动机",d:"源自内心深处的驱动力，而非外部奖惩，决定持久投入",r:65},{t:"思维能力",d:"逻辑分析、批判思考、创新思维等深层认知能力",r:65},{t:"底层素养",d:"学习力、适应力、抗挫力等支撑一切发展的基础素质",r:65},{t:"潜力特质",d:"尚未充分展现但具备发展可能的能力倾向与成长空间",r:70}];
+abv.forEach(function(l){l.x=0;l.y=0;});
+blw.forEach(function(l){l.x=0;l.y=0;});
+
+function Bub(){this.rs=function(){this.x=Math.random()*W;this.y=H+Math.random()*100;this.r=Math.random()*4+2;this.sp=Math.random()*0.8+0.3;this.ws=Math.random()*0.02+0.01;this.ph=Math.random()*6.28;this.op=Math.random()*0.4+0.2;};this.rs();this.up=function(){this.y-=this.sp;this.x+=Math.sin(t*this.ws+this.ph)*0.5;if(this.y<WL-30){this.rs();this.y=H+10;}};this.dr=function(){if(this.y<WL)return;cx.beginPath();cx.arc(this.x,this.y,this.r,0,6.28);cx.fillStyle="rgba(150,210,255,"+this.op+")";cx.fill();};}
+function Snw(){this.rs=function(){this.x=Math.random()*W;this.y=-10;this.r=Math.random()*2.5+0.5;this.sp=Math.random()*0.5+0.2;this.ws=Math.random()*0.01+0.005;this.ph=Math.random()*6.28;this.op=Math.random()*0.6+0.2;};this.rs();this.up=function(){this.y+=this.sp;this.x+=Math.sin(t*this.ws+this.ph)*0.4;if(this.y>WL)this.rs();};this.dr=function(){if(this.y>WL)return;cx.beginPath();cx.arc(this.x,this.y,this.r,0,6.28);cx.fillStyle="rgba(230,240,255,"+this.op+")";cx.fill();};}
+
+var bubs=[],snws=[],rays=[];
+function resize(){
+W=cv.width=innerWidth;H=cv.height=innerHeight;WL=H*0.38;
+bubs=[];for(var i=0;i<40;i++){var b=new Bub();b.y=WL+Math.random()*(H-WL);bubs.push(b);}
+snws=[];for(var i=0;i<30;i++){var s=new Snw();s.y=Math.random()*WL;snws.push(s);}
+rays=[];for(var i=0;i<12;i++)rays.push({x:Math.random()*W,w:Math.random()*60+20,op:Math.random()*0.04+0.01,sp:Math.random()*0.3+0.1,an:(Math.random()-0.5)*0.2});
+posL();
+}
+function posL(){
+var c=W/2,iw=Math.min(W*0.7,700);
+abv[0].x=c;abv[0].y=WL-100;abv[1].x=c-iw*0.22;abv[1].y=WL-55;abv[2].x=c+iw*0.22;abv[2].y=WL-55;abv[3].x=c;abv[3].y=WL-160;
+blw[0].x=c;blw[0].y=WL+100;blw[1].x=c-iw*0.2;blw[1].y=WL+200;blw[2].x=c+iw*0.2;blw[2].y=WL+200;blw[3].x=c;blw[3].y=WL+310;blw[4].x=c-iw*0.18;blw[4].y=WL+410;blw[5].x=c+iw*0.18;blw[5].y=WL+410;
+}
+
+function drawIce(){
+var c=W/2,itw=Math.min(W*0.35,350),ibw=Math.min(W*0.7,700),tl=c-itw/2,tr=c+itw/2;
+cx.save();cx.beginPath();cx.moveTo(tl-20,WL);cx.lineTo(tl+30,WL-90);cx.lineTo(c-40,WL-130);cx.lineTo(c+10,WL-170);cx.lineTo(c+60,WL-140);cx.lineTo(tr-20,WL-80);cx.lineTo(tr+20,WL);cx.closePath();
+var ag=cx.createLinearGradient(c,WL-170,c,WL);ag.addColorStop(0,"rgba(220,240,255,0.95)");ag.addColorStop(0.5,"rgba(180,220,245,0.9)");ag.addColorStop(1,"rgba(150,200,235,0.85)");
+cx.fillStyle=ag;cx.fill();cx.strokeStyle="rgba(180,220,255,0.5)";cx.lineWidth=1;cx.stroke();
+cx.beginPath();cx.moveTo(c-20,WL-125);cx.lineTo(c+5,WL-165);cx.lineTo(c+40,WL-130);cx.closePath();cx.fillStyle="rgba(255,255,255,0.3)";cx.fill();cx.restore();
+
+cx.save();cx.beginPath();var bl=c-ibw/2,br=c+ibw/2;
+cx.moveTo(tl-20,WL);cx.lineTo(tr+20,WL);
+cx.quadraticCurveTo(tr+ibw*0.15,WL+200,br-30,WL+380);cx.quadraticCurveTo(c,WL+450,bl+30,WL+380);cx.quadraticCurveTo(tl-ibw*0.15,WL+200,tl-20,WL);cx.closePath();
+var bg=cx.createLinearGradient(c,WL,c,WL+450);bg.addColorStop(0,"rgba(40,80,140,0.85)");bg.addColorStop(0.3,"rgba(25,60,120,0.88)");bg.addColorStop(0.7,"rgba(15,40,90,0.9)");bg.addColorStop(1,"rgba(8,25,60,0.92)");
+cx.fillStyle=bg;cx.fill();cx.strokeStyle="rgba(60,120,200,0.3)";cx.lineWidth=1;cx.stroke();
+cx.beginPath();cx.moveTo(c-80,WL+50);cx.quadraticCurveTo(c-60,WL+150,c-120,WL+280);cx.strokeStyle="rgba(80,140,220,0.15)";cx.stroke();
+cx.beginPath();cx.moveTo(c+100,WL+80);cx.quadraticCurveTo(c+80,WL+200,c+130,WL+350);cx.strokeStyle="rgba(80,140,220,0.12)";cx.stroke();
+cx.restore();
+}
+
+function drawWater(){
+cx.save();cx.beginPath();cx.moveTo(0,WL);
+for(var x=0;x<=W;x+=2){cx.lineTo(x,WL+Math.sin(x*0.008+t*0.02)*6+Math.sin(x*0.015+t*0.03+1)*3+Math.sin(x*0.003+t*0.01)*8);}
+cx.lineTo(W,H);cx.lineTo(0,H);cx.closePath();
+var wg=cx.createLinearGradient(0,WL,0,H);wg.addColorStop(0,"rgba(15,60,120,0.6)");wg.addColorStop(0.1,"rgba(10,45,100,0.75)");wg.addColorStop(0.5,"rgba(5,30,70,0.88)");wg.addColorStop(1,"rgba(3,15,45,0.95)");
+cx.fillStyle=wg;cx.fill();
+cx.beginPath();cx.moveTo(0,WL);
+for(var x=0;x<=W;x+=2){cx.lineTo(x,WL+Math.sin(x*0.008+t*0.02)*6+Math.sin(x*0.015+t*0.03+1)*3+Math.sin(x*0.003+t*0.01)*8);}
+cx.strokeStyle="rgba(120,200,255,0.35)";cx.lineWidth=2;cx.stroke();
+cx.beginPath();cx.moveTo(0,WL+4);
+for(var x=0;x<=W;x+=2){cx.lineTo(x,WL+4+Math.sin(x*0.008+t*0.02+0.5)*5+Math.sin(x*0.012+t*0.025+2)*2.5);}
+cx.strokeStyle="rgba(80,160,230,0.2)";cx.lineWidth=1.5;cx.stroke();
+cx.restore();
+}
+
+function drawSky(){
+var sg=cx.createLinearGradient(0,0,0,WL);sg.addColorStop(0,"#0a1628");sg.addColorStop(0.4,"#0f2240");sg.addColorStop(0.7,"#163055");sg.addColorStop(1,"#1a3d6e");
+cx.fillStyle=sg;cx.fillRect(0,0,W,WL+20);
+for(var i=0;i<60;i++){var sx=(i*7919+42)%W,sy=(i*6271+42)%(WL*0.7),sr=(i*3571%100)/100*1.5+0.3,tw=Math.sin(t*0.03+i*0.5)*0.3+0.7;cx.beginPath();cx.arc(sx,sy,sr,0,6.28);cx.fillStyle="rgba(200,220,255,"+(tw*0.5)+")";cx.fill();}
+}
+
+function drawLabels(){
+var all=[];abv.forEach(function(l){all.push({t:l.t,d:l.d,x:l.x,y:l.y,r:l.r,a:true});});blw.forEach(function(l){all.push({t:l.t,d:l.d,x:l.x,y:l.y,r:l.r,a:false});});
+var found=false;
+all.forEach(function(l){
+var dx=mx-l.x,dy=my-l.y,dist=Math.sqrt(dx*dx+dy*dy),isH=dist<l.r;
+var ps=1+Math.sin(t*0.03+l.x*0.01)*0.05,rr=l.r*(isH?1.15:ps);
+cx.save();cx.beginPath();cx.arc(l.x,l.y,rr,0,6.28);
+if(isH){cx.fillStyle=l.a?"rgba(150,210,255,0.25)":"rgba(80,150,230,0.3)";cx.fill();cx.strokeStyle=l.a?"rgba(180,220,255,0.8)":"rgba(100,170,255,0.8)";cx.lineWidth=2;cx.stroke();cv.style.cursor="pointer";found=true;}
+else{cx.strokeStyle=l.a?"rgba(150,200,240,0.4)":"rgba(60,120,200,0.4)";cx.lineWidth=1;cx.stroke();}
+cx.restore();
+cx.save();cx.font=isH?"bold 20px Microsoft YaHei":"17px Microsoft YaHei";cx.textAlign="center";cx.textBaseline="middle";
+cx.fillStyle=isH?(l.a?"#ffffff":"#d0eaff"):(l.a?"rgba(220,240,255,0.95)":"rgba(170,210,250,0.85)");
+cx.fillText(l.t,l.x,l.y);cx.restore();
+if(isH){tipT.textContent=l.t;tipD.textContent=l.d;tip.classList.add("visible");var tx=l.x+l.r+15,ty=l.y-30;if(tx+280>W)tx=l.x-l.r-295;if(ty<10)ty=10;tip.style.left=tx+"px";tip.style.top=ty+"px";}
+});
+if(!found){tip.classList.remove("visible");cv.style.cursor="default";}
+}
+
+function drawDiv(){
+cx.save();cx.font="14px Microsoft YaHei";cx.textAlign="left";
+cx.fillStyle="rgba(160,200,240,0.8)";cx.fillText("\u25B2 \u53EF\u89C1\u7684 \u00B7 \u8868\u5C42",20,WL-8);
+cx.fillStyle="rgba(120,180,240,0.8)";cx.fillText("\u25BC \u9690\u85CF\u7684 \u00B7 \u6DF1\u5C42",20,WL+20);
+cx.restore();
+}
+
+function drawRays(){
+rays.forEach(function(r){cx.save();cx.globalAlpha=r.op+Math.sin(t*0.005+r.x*0.01)*0.01;cx.beginPath();var tx=r.x+Math.sin(t*0.002*r.sp+r.x)*20;cx.moveTo(tx,WL);cx.lineTo(tx+r.w+r.an*(H-WL),H);cx.lineTo(tx+r.an*(H-WL)-10,H);cx.closePath();var g=cx.createLinearGradient(tx,WL,tx,H);g.addColorStop(0,"rgba(100,180,255,0.3)");g.addColorStop(1,"rgba(100,180,255,0)");cx.fillStyle=g;cx.fill();cx.restore();});
+}
+
+function ani(){
+t++;cx.clearRect(0,0,W,H);
+drawSky();drawRays();bubs.forEach(function(b){b.up();b.dr();});snws.forEach(function(s){s.up();s.dr();});
+drawIce();drawWater();drawDiv();drawLabels();
+requestAnimationFrame(ani);
+}
+cv.addEventListener("click",function(e){var cX=e.clientX,cY=e.clientY;var all=abv.concat(blw);for(var i=0;i<all.length;i++){var dx=cX-all[i].x,dy=cY-all[i].y;if(Math.sqrt(dx*dx+dy*dy)<all[i].r&&pageMap[all[i].t]){window.open(pageMap[all[i].t],"_blank");break;}}});
+cv.addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;});
+cv.addEventListener("mouseleave",function(){mx=-999;my=-999;tip.classList.remove("visible");});
+addEventListener("resize",resize);resize();ani();
+</script>
+</body>
+</html>

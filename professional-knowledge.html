@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>专业知识问答 - 冰山理论</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#0a1628 0%,#0f2240 100%);color:#c8e0f8;padding:0}
+.header{text-align:center;padding:40px 20px 20px}
+.header h1{font-size:42px;color:#a0dcff;letter-spacing:4px;text-shadow:0 0 25px rgba(120,200,255,0.5)}
+.header p{font-size:14px;color:rgba(200,220,245,0.8);margin-top:8px}
+.container{max-width:800px;margin:20px auto;padding:0 20px 60px}
+.ask-box{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.25);border-radius:12px;padding:20px;margin-bottom:30px}
+.ask-box textarea{width:100%;min-height:80px;background:rgba(5,20,45,0.7);border:1px solid rgba(100,180,255,0.2);border-radius:8px;padding:12px;color:#c8e0f8;font-size:14px;font-family:inherit;resize:vertical;outline:none;transition:border 0.3s}
+.ask-box textarea:focus{border-color:rgba(100,180,255,0.5)}
+.ask-box textarea::placeholder{color:rgba(140,180,220,0.4)}
+.ask-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tag-hint{font-size:14px;color:rgba(170,210,240,0.65)}
+.ask-btn{padding:8px 24px;background:rgba(100,180,255,0.2);border:1px solid rgba(100,180,255,0.4);border-radius:6px;color:#a0dcff;font-size:14px;cursor:pointer;transition:all 0.3s}
+.ask-btn:hover{background:rgba(100,180,255,0.35);border-color:rgba(100,180,255,0.7)}
+.q-list{display:flex;flex-direction:column;gap:16px}
+.q-card{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.2);border-radius:10px;overflow:hidden;transition:border 0.3s}
+.q-card:hover{border-color:rgba(100,180,255,0.4)}
+.q-head{padding:16px 20px;cursor:pointer;display:flex;align-items:flex-start;gap:14px}
+.q-vote{display:flex;flex-direction:column;align-items:center;min-width:40px;padding-top:2px}
+.q-vote .num{font-size:28px;font-weight:bold;color:#a0dcff}
+.q-vote .label{font-size:13px;color:rgba(180,210,240,0.8)}
+.q-info{flex:1}
+.q-title{font-size:20px;color:#ffffff;font-weight:bold;margin-bottom:6px}
+.q-excerpt{font-size:16px;color:rgba(210,230,255,0.85);line-height:1.6}
+.q-meta{display:flex;gap:16px;margin-top:8px;font-size:14px;color:rgba(180,210,240,0.75)}
+.q-tag{display:inline-block;padding:2px 8px;background:rgba(100,180,255,0.1);border:1px solid rgba(100,180,255,0.2);border-radius:4px;font-size:13px;color:rgba(150,210,255,0.9)}
+.q-body{padding:0 20px 16px 74px;display:none}
+.q-body.open{display:block}
+.q-body p{font-size:17px;line-height:1.9;color:#e8f4ff}
+.answer-count{font-size:14px;color:rgba(130,200,255,0.7);margin-top:10px}
+.back-wrap{text-align:center;padding-bottom:40px}
+.back-btn{display:inline-block;padding:10px 30px;background:rgba(100,180,255,0.15);border:1px solid rgba(100,180,255,0.4);border-radius:8px;color:#a0dcff;font-size:15px;cursor:pointer;text-decoration:none;transition:all 0.3s;letter-spacing:2px}
+.back-btn:hover{background:rgba(100,180,255,0.3);border-color:rgba(100,180,255,0.7)}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>专业知识问答</h1>
+<p>悬停探索冰山上下 → 点击板块深入了解 → 在此提出你的问题</p>
+</div>
+
+<div class="container">
+<div class="ask-box">
+<textarea id="questionInput" placeholder="提出一个关于专业知识的问题…"></textarea>
+<div class="ask-row">
+<span class="tag-hint">提问后将显示在下方列表</span>
+<button class="ask-btn" onclick="submitQuestion()">提问</button>
+</div>
+</div>
+
+<div class="q-list" id="qList">
+
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">12</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">请结合你在专业学习或实践经历，分享一项你掌握的跨境电商平台运营相关专业知识。</div>
+<div class="q-excerpt">不要只说"我学过"，要说出你具体掌握了什么、怎么用的、效果如何。</div>
+<div class="q-meta"><span class="q-tag">专业知识</span><span class="q-tag">实践</span><span>3 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>回答这个问题的关键是"结合经历"而非"背诵概念"。好的回答结构：1）具体知识——不是笼统说"我懂运营"，而是明确到"我掌握了亚马逊A9算法中关键词权重的计算逻辑"；2）如何掌握——是通过课程学习、实操项目还是自主研究？3）如何应用——你用这个知识做了什么？解决了什么问题？产出了什么结果？能用"我学过→我用过→效果是"这条链路回答的人，说明知识已经内化为能力，而不只是停留在认知层面。</p>
+<div class="answer-count">共 3 条回答</div>
+</div>
+</div>
+
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">8</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">请从你的学习或生活实践中，举例说明你所具备的一项跨境电商运营核心技能。</div>
+<div class="q-excerpt">技能不是"会"就行，要能"做到"并且"做好"——你拿什么证明？</div>
+<div class="q-meta"><span class="q-tag">核心技能</span><span class="q-tag">案例</span><span>2 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>技能和知识的区别在于：知识是"知道"，技能是"能做到"。好的回答应该是一个具体的案例而非自我评价：1）明确技能——"数据分析能力"太泛，"能通过漏斗分析定位Listing转化率下跌的具体环节"更具体；2）场景+行动+结果——什么情况下用了这个技能？你具体做了什么步骤？最终带来了什么可量化的变化？3）可迁移性——这个技能是否能在新的岗位或品类中复用？能举出跨场景迁移案例的人，说明技能已经从"经验"升维到了"方法论"。</p>
+<div class="answer-count">共 2 条回答</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="back-wrap">
+<a class="back-btn" href="index.html">返回冰山</a>
+</div>
+
+<script>
+function toggleAnswer(head){
+  var body=head.nextElementSibling;
+  body.classList.toggle('open');
+}
+function submitQuestion(){
+  var input=document.getElementById('questionInput');
+  var text=input.value.trim();
+  if(!text)return;
+  var card=document.createElement('div');
+  card.className='q-card';
+  card.innerHTML='<div class="q-head" onclick="toggleAnswer(this)"><div class="q-vote"><span class="num">0</span><span class="label">赞同</span></div><div class="q-info"><div class="q-title">'+text.replace(/</g,'&lt;')+'</div><div class="q-meta"><span class="q-tag">新提问</span><span>等待回答</span></div></div></div><div class="q-body"><p style="color:rgba(140,180,220,0.5)">暂无回答，期待你的见解…</p></div>';
+  var list=document.getElementById('qList');
+  list.insertBefore(card,list.firstChild);
+  input.value='';
+}
+</script>
+</body>
+</html>

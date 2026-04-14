@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>性格特质 - 冰山理论</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#0a1628 0%,#0f2240 100%);color:#c8e0f8;padding:0}
+.header{text-align:center;padding:40px 20px 20px}
+.header h1{font-size:42px;color:#a0dcff;letter-spacing:4px;text-shadow:0 0 25px rgba(120,200,255,0.5)}
+.header p{font-size:14px;color:rgba(200,220,245,0.8);margin-top:8px}
+.container{max-width:800px;margin:20px auto;padding:0 20px 60px}
+.ask-box{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.25);border-radius:12px;padding:20px;margin-bottom:30px}
+.ask-box textarea{width:100%;min-height:80px;background:rgba(5,20,45,0.7);border:1px solid rgba(100,180,255,0.2);border-radius:8px;padding:12px;color:#c8e0f8;font-size:14px;font-family:inherit;resize:vertical;outline:none;transition:border 0.3s}
+.ask-box textarea:focus{border-color:rgba(100,180,255,0.5)}
+.ask-box textarea::placeholder{color:rgba(140,180,220,0.4)}
+.ask-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tag-hint{font-size:14px;color:rgba(170,210,240,0.65)}
+.ask-btn{padding:8px 24px;background:rgba(100,180,255,0.2);border:1px solid rgba(100,180,255,0.4);border-radius:6px;color:#a0dcff;font-size:14px;cursor:pointer;transition:all 0.3s}
+.ask-btn:hover{background:rgba(100,180,255,0.35);border-color:rgba(100,180,255,0.7)}
+.q-list{display:flex;flex-direction:column;gap:16px}
+.q-card{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.2);border-radius:10px;overflow:hidden;transition:border 0.3s}
+.q-card:hover{border-color:rgba(100,180,255,0.4)}
+.q-head{padding:16px 20px;cursor:pointer;display:flex;align-items:flex-start;gap:14px}
+.q-vote{display:flex;flex-direction:column;align-items:center;min-width:40px;padding-top:2px}
+.q-vote .num{font-size:28px;font-weight:bold;color:#a0dcff}
+.q-vote .label{font-size:13px;color:rgba(180,210,240,0.8)}
+.q-info{flex:1}
+.q-title{font-size:20px;color:#ffffff;font-weight:bold;margin-bottom:6px}
+.q-excerpt{font-size:16px;color:rgba(210,230,255,0.85);line-height:1.6}
+.q-meta{display:flex;gap:16px;margin-top:8px;font-size:14px;color:rgba(180,210,240,0.75)}
+.q-tag{display:inline-block;padding:2px 8px;background:rgba(100,180,255,0.1);border:1px solid rgba(100,180,255,0.2);border-radius:4px;font-size:13px;color:rgba(150,210,255,0.9)}
+.q-body{padding:0 20px 16px 74px;display:none}
+.q-body.open{display:block}
+.q-body p{font-size:17px;line-height:1.9;color:#e8f4ff}
+.answer-count{font-size:14px;color:rgba(130,200,255,0.7);margin-top:10px}
+.back-wrap{text-align:center;padding-bottom:40px}
+.back-btn{display:inline-block;padding:10px 30px;background:rgba(100,180,255,0.15);border:1px solid rgba(100,180,255,0.4);border-radius:8px;color:#a0dcff;font-size:15px;cursor:pointer;text-decoration:none;transition:all 0.3s;letter-spacing:2px}
+.back-btn:hover{background:rgba(100,180,255,0.3);border-color:rgba(100,180,255,0.7)}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>性格特质</h1>
+<p>稳定的行为倾向与个性特征，如外向、严谨、开放等</p>
+</div>
+<div class="container">
+<div class="ask-box">
+<textarea id="questionInput" placeholder="提出一个关于性格特质的问题…"></textarea>
+<div class="ask-row">
+<span class="tag-hint">提问后将显示在下方列表</span>
+<button class="ask-btn" onclick="submitQuestion()">提问</button>
+</div>
+</div>
+<div class="q-list" id="qList">
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">13</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">回想一次你在工作中或项目里犯过的错误。事后你具体做了什么来避免再犯？</div>
+<div class="q-excerpt">犯错不可怕，关键在于复盘与改进——你如何从错误中提炼出可执行的行动方案？</div>
+<div class="q-meta"><span class="q-tag">复盘</span><span class="q-tag">成长</span><span>3 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>回答这个问题的关键不在于错误本身，而在于你事后的行动链：1）定位根因——是流程漏洞、知识盲区还是注意力疏忽？2）制定具体措施——如增加检查清单、设置提醒节点、建立双人复核机制；3）验证效果——后续类似场景是否不再出现同类问题？能清晰描述这条链路，说明你具备从失败中系统学习的能力，这是性格成熟度的重要体现。</p>
+<div class="answer-count">共 3 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">9</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">如果同事在对接中漏发了一份重要数据，导致你的工作返工，你会怎么跟对方沟通？</div>
+<div class="q-excerpt">返工的愤怒是本能，但沟通方式反映的是职业性格——你会选择指责、隐忍还是建设性地解决？</div>
+<div class="q-meta"><span class="q-tag">沟通</span><span class="q-tag">情绪管理</span><span>4 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察三个性格维度：1）情绪控制——先处理事情再处理情绪，不在气头上发消息；2）归因方式——假设对方是无心之失而非故意，避免对立语气；3）建设性沟通——用"我遇到了一个问题"而非"你搞错了"开头，先说明影响再共同寻找防止复发的方法。能在冲突中保持理性、同时照顾对方面子的人，往往在团队协作中走得更远。</p>
+<div class="answer-count">共 4 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">6</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">如果团队里有人比你更快拿到结果、得到表扬，你通常是什么反应？内心会怎么想？</div>
+<div class="q-excerpt">竞争是职场的常态，你的反应模式揭示了内在的性格驱动力。</div>
+<div class="q-meta"><span class="q-tag">竞争</span><span class="q-tag">自我认知</span><span>2 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题没有标准答案，但不同反应模式反映了不同的性格特质：1）自我驱动型——"他做得好，说明这件事确实可以更快，我来研究他的方法"——这类人善于将外部比较转化为内部动力；2）焦虑内耗型——"我是不是不够好？"——这类人需要学会区分"别人优秀"和"我不行"；3）坦然型——"每个人的节奏不同"——这类人内核稳定，但需注意是否在"坦然"中丧失进取心。最健康的模式是：承认比较的本能，但不让比较定义自我价值，同时从他人身上找到可学习的方法。</p>
+<div class="answer-count">共 2 条回答</div>
+</div>
+</div>
+</div>
+</div>
+<div class="back-wrap">
+<a class="back-btn" href="index.html">返回冰山</a>
+</div>
+<script>
+function toggleAnswer(head){var body=head.nextElementSibling;body.classList.toggle('open');}
+function submitQuestion(){var input=document.getElementById('questionInput');var text=input.value.trim();if(!text)return;var card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-head" onclick="toggleAnswer(this)"><div class="q-vote"><span class="num">0</span><span class="label">赞同</span></div><div class="q-info"><div class="q-title">'+text.replace(/</g,'&lt;')+'</div><div class="q-meta"><span class="q-tag">新提问</span><span>等待回答</span></div></div></div><div class="q-body"><p style="color:rgba(140,180,220,0.5)">暂无回答，期待你的见解…</p></div>';var list=document.getElementById('qList');list.insertBefore(card,list.firstChild);input.value='';}
+</script>
+</body>
+</html>

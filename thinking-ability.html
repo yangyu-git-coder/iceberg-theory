@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思维能力 - 冰山理论</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#0a1628 0%,#0f2240 100%);color:#c8e0f8;padding:0}
+.header{text-align:center;padding:40px 20px 20px}
+.header h1{font-size:42px;color:#a0dcff;letter-spacing:4px;text-shadow:0 0 25px rgba(120,200,255,0.5)}
+.header p{font-size:14px;color:rgba(200,220,245,0.8);margin-top:8px}
+.container{max-width:800px;margin:20px auto;padding:0 20px 60px}
+.ask-box{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.25);border-radius:12px;padding:20px;margin-bottom:30px}
+.ask-box textarea{width:100%;min-height:80px;background:rgba(5,20,45,0.7);border:1px solid rgba(100,180,255,0.2);border-radius:8px;padding:12px;color:#c8e0f8;font-size:14px;font-family:inherit;resize:vertical;outline:none;transition:border 0.3s}
+.ask-box textarea:focus{border-color:rgba(100,180,255,0.5)}
+.ask-box textarea::placeholder{color:rgba(140,180,220,0.4)}
+.ask-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tag-hint{font-size:14px;color:rgba(170,210,240,0.65)}
+.ask-btn{padding:8px 24px;background:rgba(100,180,255,0.2);border:1px solid rgba(100,180,255,0.4);border-radius:6px;color:#a0dcff;font-size:14px;cursor:pointer;transition:all 0.3s}
+.ask-btn:hover{background:rgba(100,180,255,0.35);border-color:rgba(100,180,255,0.7)}
+.q-list{display:flex;flex-direction:column;gap:16px}
+.q-card{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.2);border-radius:10px;overflow:hidden;transition:border 0.3s}
+.q-card:hover{border-color:rgba(100,180,255,0.4)}
+.q-head{padding:16px 20px;cursor:pointer;display:flex;align-items:flex-start;gap:14px}
+.q-vote{display:flex;flex-direction:column;align-items:center;min-width:40px;padding-top:2px}
+.q-vote .num{font-size:28px;font-weight:bold;color:#a0dcff}
+.q-vote .label{font-size:13px;color:rgba(180,210,240,0.8)}
+.q-info{flex:1}
+.q-title{font-size:20px;color:#ffffff;font-weight:bold;margin-bottom:6px}
+.q-excerpt{font-size:16px;color:rgba(210,230,255,0.85);line-height:1.6}
+.q-meta{display:flex;gap:16px;margin-top:8px;font-size:14px;color:rgba(180,210,240,0.75)}
+.q-tag{display:inline-block;padding:2px 8px;background:rgba(100,180,255,0.1);border:1px solid rgba(100,180,255,0.2);border-radius:4px;font-size:13px;color:rgba(150,210,255,0.9)}
+.q-body{padding:0 20px 16px 74px;display:none}
+.q-body.open{display:block}
+.q-body p{font-size:17px;line-height:1.9;color:#e8f4ff}
+.answer-count{font-size:14px;color:rgba(130,200,255,0.7);margin-top:10px}
+.follow-up{margin-top:12px;padding:12px 16px;background:rgba(100,180,255,0.06);border-left:3px solid rgba(100,180,255,0.3);border-radius:0 6px 6px 0}
+.follow-up .fu-title{font-size:13px;font-weight:bold;color:#a0dcff;margin-bottom:8px}
+.follow-up .fu-item{font-size:16px;color:rgba(220,235,255,0.9);line-height:1.7;padding-left:14px;position:relative}
+.follow-up .fu-item::before{content:"→";position:absolute;left:0;color:rgba(100,180,255,0.5)}
+.back-wrap{text-align:center;padding-bottom:40px}
+.back-btn{display:inline-block;padding:10px 30px;background:rgba(100,180,255,0.15);border:1px solid rgba(100,180,255,0.4);border-radius:8px;color:#a0dcff;font-size:15px;cursor:pointer;text-decoration:none;transition:all 0.3s;letter-spacing:2px}
+.back-btn:hover{background:rgba(100,180,255,0.3);border-color:rgba(100,180,255,0.7)}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>思维能力</h1>
+<p>逻辑分析、批判思考、创新思维等深层认知能力</p>
+</div>
+<div class="container">
+<div class="ask-box">
+<textarea id="questionInput" placeholder="提出一个关于思维能力的问题…"></textarea>
+<div class="ask-row">
+<span class="tag-hint">提问后将显示在下方列表</span>
+<button class="ask-btn" onclick="submitQuestion()">提问</button>
+</div>
+</div>
+<div class="q-list" id="qList">
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">12</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">你平时怎么判断自己有没有进步？比如学习、减肥、做事效率之类</div>
+<div class="q-excerpt">判断进步的方式，暴露了你的思维层次——凭感觉还是靠数据？</div>
+<div class="q-meta"><span class="q-tag">自我评估</span><span class="q-tag">复盘</span><span>3 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的是你是否有结构化的自我评估思维。不同层次的判断方式：1）感觉型——"好像比以前好了"，缺乏客观依据；2）对比型——"上次考了70分，这次85分"，有数据但只看结果；3）归因型——"上次错在审题，这次审题对了但计算失误"，能拆解进步或退步的具体原因。最优秀的思维模式是：先定义"进步的标准"，再用数据验证，最后归因到具体行为并调整。</p>
+<div class="follow-up">
+<div class="fu-title">追问</div>
+<div class="fu-item">你会对比"之前"和"之后"吗？对比哪些东西？</div>
+</div>
+<div class="answer-count">共 3 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">9</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">如果你要给班里的外国同学推荐一个中国产品，你会怎么介绍？和给中国人介绍有什么不一样？</div>
+<div class="q-excerpt">同一个产品，面对不同文化背景的听众，你的表达方式会变吗？</div>
+<div class="q-meta"><span class="q-tag">跨文化</span><span class="q-tag">换位思考</span><span>2 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的是换位思考和文化适配能力，这是跨境电商运营的核心思维。关键差异在于：1）信息背景不同——中国人一听"老干妈"就懂，外国人需要解释"这是中国最知名的辣椒酱品牌"；2）价值锚点不同——中国人关注性价比和口碑，外国人可能更在意成分、健康认证、使用场景；3）表达逻辑不同——中国人习惯先说结论再补充，西方人习惯先给背景再引出结论。能自觉调整表达方式的人，说明你具备"听众意识"，这是运营思维的高级形态。</p>
+<div class="answer-count">共 2 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">6</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">讲一件你最近没做好的小事，你从头到尾分析一下问题出在哪。</div>
+<div class="q-excerpt">不是问你失败了吗，而是问你能不能把失败拆开来看？</div>
+<div class="q-meta"><span class="q-tag">归因分析</span><span class="q-tag">复盘</span><span>2 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的是归因分析能力——能不能把一个模糊的"没做好"拆解成具体环节。常见的归因层次：1）外部归因——"时间不够""别人没配合"，把责任推给环境；2）笼统内部归因——"我不够认真"，说了等于没说；3）结构化归因——"我在规划阶段低估了时间，执行阶段没有设检查点，导致最后来不及"，能拆到具体环节和可改进行为。第三种就是思维能力强的表现。</p>
+<div class="follow-up">
+<div class="fu-title">追问</div>
+<div class="fu-item">下次再做，你会先改哪一步，为什么？</div>
+</div>
+<div class="answer-count">共 2 条回答</div>
+</div>
+</div>
+</div>
+</div>
+<div class="back-wrap">
+<a class="back-btn" href="index.html">返回冰山</a>
+</div>
+<script>
+function toggleAnswer(head){var body=head.nextElementSibling;body.classList.toggle('open');}
+function submitQuestion(){var input=document.getElementById('questionInput');var text=input.value.trim();if(!text)return;var card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-head" onclick="toggleAnswer(this)"><div class="q-vote"><span class="num">0</span><span class="label">赞同</span></div><div class="q-info"><div class="q-title">'+text.replace(/</g,'&lt;')+'</div><div class="q-meta"><span class="q-tag">新提问</span><span>等待回答</span></div></div></div><div class="q-body"><p style="color:rgba(140,180,220,0.5)">暂无回答，期待你的见解…</p></div>';var list=document.getElementById('qList');list.insertBefore(card,list.firstChild);input.value='';}
+</script>
+</body>
+</html>

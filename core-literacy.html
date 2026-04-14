@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>底层素养 - 冰山理论</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#0a1628 0%,#0f2240 100%);color:#c8e0f8;padding:0}
+.header{text-align:center;padding:40px 20px 20px}
+.header h1{font-size:42px;color:#a0dcff;letter-spacing:4px;text-shadow:0 0 25px rgba(120,200,255,0.5)}
+.header p{font-size:14px;color:rgba(200,220,245,0.8);margin-top:8px}
+.container{max-width:800px;margin:20px auto;padding:0 20px 60px}
+.ask-box{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.25);border-radius:12px;padding:20px;margin-bottom:30px}
+.ask-box textarea{width:100%;min-height:80px;background:rgba(5,20,45,0.7);border:1px solid rgba(100,180,255,0.2);border-radius:8px;padding:12px;color:#c8e0f8;font-size:14px;font-family:inherit;resize:vertical;outline:none;transition:border 0.3s}
+.ask-box textarea:focus{border-color:rgba(100,180,255,0.5)}
+.ask-box textarea::placeholder{color:rgba(140,180,220,0.4)}
+.ask-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tag-hint{font-size:14px;color:rgba(170,210,240,0.65)}
+.ask-btn{padding:8px 24px;background:rgba(100,180,255,0.2);border:1px solid rgba(100,180,255,0.4);border-radius:6px;color:#a0dcff;font-size:14px;cursor:pointer;transition:all 0.3s}
+.ask-btn:hover{background:rgba(100,180,255,0.35);border-color:rgba(100,180,255,0.7)}
+.q-list{display:flex;flex-direction:column;gap:16px}
+.q-card{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.2);border-radius:10px;overflow:hidden;transition:border 0.3s}
+.q-card:hover{border-color:rgba(100,180,255,0.4)}
+.q-head{padding:16px 20px;cursor:pointer;display:flex;align-items:flex-start;gap:14px}
+.q-vote{display:flex;flex-direction:column;align-items:center;min-width:40px;padding-top:2px}
+.q-vote .num{font-size:28px;font-weight:bold;color:#a0dcff}
+.q-vote .label{font-size:13px;color:rgba(180,210,240,0.8)}
+.q-info{flex:1}
+.q-title{font-size:20px;color:#ffffff;font-weight:bold;margin-bottom:6px}
+.q-excerpt{font-size:16px;color:rgba(210,230,255,0.85);line-height:1.6}
+.q-meta{display:flex;gap:16px;margin-top:8px;font-size:14px;color:rgba(180,210,240,0.75)}
+.q-tag{display:inline-block;padding:2px 8px;background:rgba(100,180,255,0.1);border:1px solid rgba(100,180,255,0.2);border-radius:4px;font-size:13px;color:rgba(150,210,255,0.9)}
+.q-body{padding:0 20px 16px 74px;display:none}
+.q-body.open{display:block}
+.q-body p{font-size:17px;line-height:1.9;color:#e8f4ff}
+.answer-count{font-size:14px;color:rgba(130,200,255,0.7);margin-top:10px}
+.back-wrap{text-align:center;padding-bottom:40px}
+.back-btn{display:inline-block;padding:10px 30px;background:rgba(100,180,255,0.15);border:1px solid rgba(100,180,255,0.4);border-radius:8px;color:#a0dcff;font-size:15px;cursor:pointer;text-decoration:none;transition:all 0.3s;letter-spacing:2px}
+.back-btn:hover{background:rgba(100,180,255,0.3);border-color:rgba(100,180,255,0.7)}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>底层素养</h1>
+<p>学习力、适应力、抗挫力等支撑一切发展的基础素质</p>
+</div>
+<div class="container">
+<div class="ask-box">
+<textarea id="questionInput" placeholder="提出一个关于底层素养的问题…"></textarea>
+<div class="ask-row">
+<span class="tag-hint">提问后将显示在下方列表</span>
+<button class="ask-btn" onclick="submitQuestion()">提问</button>
+</div>
+</div>
+<div class="q-list" id="qList">
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">14</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">学习或生活中，你有没有主动承担过一项没人愿意做的任务？最后是怎么完成的，有没有对结果负责？</div>
+<div class="q-excerpt">当没人推你的时候，你会不会自己站出来？做了之后会不会兜底？</div>
+<div class="q-meta"><span class="q-tag">责任感</span><span class="q-tag">担当</span><span>3 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察两个底层素养：主动性和责任感。主动性体现在——不是被安排才去做，而是看到缺口自己补上；责任感体现在——不是做完就撤，而是对最终结果负责到底。好的回答应该包含：1）你为什么选择主动承担——是觉得"该有人做"还是"我想试试"？2）完成过程中遇到困难怎么办——是硬扛还是求助？3）结果如何——不论成败，你是否跟进到了最后？只挑容易的做不叫担当，接了就负责到底才叫。</p>
+<div class="answer-count">共 3 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">10</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">学校里有没有突然调整课程要求、比赛规则这类突发变化？你是怎么快速适应、继续完成任务的？</div>
+<div class="q-excerpt">计划赶不上变化——你的第一反应是抱怨，还是重新规划？</div>
+<div class="q-meta"><span class="q-tag">适应力</span><span class="q-tag">应变</span><span>3 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的是适应力的三个层次：1）情绪层——变化来临时第一反应是焦虑、抱怨还是冷静？能快速平复情绪的人适应更快；2）认知层——能否快速理解新规则的逻辑，而不是执着于"之前的方案白做了"？3）行动层——能否在新约束下迅速制定Plan B并执行？真正的适应力不是"忍着不舒服继续做"，而是"快速接受新现实，在新的框架里找到最优解"。</p>
+<div class="answer-count">共 3 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">7</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">你有没有遇到过被同学误解、批评，或者作业/比赛没做好被否定的情况？当时是怎么调整心态、解决问题的？</div>
+<div class="q-excerpt">被否定时的反应，最能暴露一个人的抗压底色。</div>
+<div class="q-meta"><span class="q-tag">抗挫力</span><span class="q-tag">心态</span><span>2 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的是抗挫力的真实水平。面对否定时常见的三种模式：1）内缩型——"算了，我不行"，把一次否定当作对自己的全盘否定；2）反弹型——"他们不懂我"，用愤怒掩盖受伤，拒绝反思；3）消化型——先接受情绪（难过是正常的），再理性拆解（批评里哪些是事实？哪些是偏见？），最后行动（针对事实部分改进）。第三种是最健康的抗挫模式，不是不难过，而是难过的同时还能做事。</p>
+<div class="answer-count">共 2 条回答</div>
+</div>
+</div>
+</div>
+</div>
+<div class="back-wrap">
+<a class="back-btn" href="index.html">返回冰山</a>
+</div>
+<script>
+function toggleAnswer(head){var body=head.nextElementSibling;body.classList.toggle('open');}
+function submitQuestion(){var input=document.getElementById('questionInput');var text=input.value.trim();if(!text)return;var card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-head" onclick="toggleAnswer(this)"><div class="q-vote"><span class="num">0</span><span class="label">赞同</span></div><div class="q-info"><div class="q-title">'+text.replace(/</g,'&lt;')+'</div><div class="q-meta"><span class="q-tag">新提问</span><span>等待回答</span></div></div></div><div class="q-body"><p style="color:rgba(140,180,220,0.5)">暂无回答，期待你的见解…</p></div>';var list=document.getElementById('qList');list.insertBefore(card,list.firstChild);input.value='';}
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>硬技能 - 冰山理论</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#0a1628 0%,#0f2240 100%);color:#c8e0f8;padding:0}
+.header{text-align:center;padding:40px 20px 20px}
+.header h1{font-size:42px;color:#a0dcff;letter-spacing:4px;text-shadow:0 0 25px rgba(120,200,255,0.5)}
+.header p{font-size:14px;color:rgba(200,220,245,0.8);margin-top:8px}
+.container{max-width:800px;margin:20px auto;padding:0 20px 60px}
+.ask-box{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.25);border-radius:12px;padding:20px;margin-bottom:30px}
+.ask-box textarea{width:100%;min-height:80px;background:rgba(5,20,45,0.7);border:1px solid rgba(100,180,255,0.2);border-radius:8px;padding:12px;color:#c8e0f8;font-size:14px;font-family:inherit;resize:vertical;outline:none;transition:border 0.3s}
+.ask-box textarea:focus{border-color:rgba(100,180,255,0.5)}
+.ask-box textarea::placeholder{color:rgba(140,180,220,0.4)}
+.ask-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tag-hint{font-size:14px;color:rgba(170,210,240,0.65)}
+.ask-btn{padding:8px 24px;background:rgba(100,180,255,0.2);border:1px solid rgba(100,180,255,0.4);border-radius:6px;color:#a0dcff;font-size:14px;cursor:pointer;transition:all 0.3s}
+.ask-btn:hover{background:rgba(100,180,255,0.35);border-color:rgba(100,180,255,0.7)}
+.q-list{display:flex;flex-direction:column;gap:16px}
+.q-card{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.2);border-radius:10px;overflow:hidden;transition:border 0.3s}
+.q-card:hover{border-color:rgba(100,180,255,0.4)}
+.q-head{padding:16px 20px;cursor:pointer;display:flex;align-items:flex-start;gap:14px}
+.q-vote{display:flex;flex-direction:column;align-items:center;min-width:40px;padding-top:2px}
+.q-vote .num{font-size:28px;font-weight:bold;color:#a0dcff}
+.q-vote .label{font-size:13px;color:rgba(180,210,240,0.8)}
+.q-info{flex:1}
+.q-title{font-size:20px;color:#ffffff;font-weight:bold;margin-bottom:6px}
+.q-excerpt{font-size:16px;color:rgba(210,230,255,0.85);line-height:1.6}
+.q-meta{display:flex;gap:16px;margin-top:8px;font-size:14px;color:rgba(180,210,240,0.75)}
+.q-tag{display:inline-block;padding:2px 8px;background:rgba(100,180,255,0.1);border:1px solid rgba(100,180,255,0.2);border-radius:4px;font-size:13px;color:rgba(150,210,255,0.9)}
+.q-body{padding:0 20px 16px 74px;display:none}
+.q-body.open{display:block}
+.q-body p{font-size:17px;line-height:1.9;color:#e8f4ff}
+.answer-count{font-size:14px;color:rgba(130,200,255,0.7);margin-top:10px}
+.back-wrap{text-align:center;padding-bottom:40px}
+.back-btn{display:inline-block;padding:10px 30px;background:rgba(100,180,255,0.15);border:1px solid rgba(100,180,255,0.4);border-radius:8px;color:#a0dcff;font-size:15px;cursor:pointer;text-decoration:none;transition:all 0.3s;letter-spacing:2px}
+.back-btn:hover{background:rgba(100,180,255,0.3);border-color:rgba(100,180,255,0.7)}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>硬技能</h1>
+<p>可量化、可认证的具体技能，如编程语言、工具操作等</p>
+</div>
+<div class="container">
+<div class="ask-box">
+<textarea id="questionInput" placeholder="提出一个关于硬技能的问题…"></textarea>
+<div class="ask-row">
+<span class="tag-hint">提问后将显示在下方列表</span>
+<button class="ask-btn" onclick="submitQuestion()">提问</button>
+</div>
+</div>
+<div class="q-list" id="qList">
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">14</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">你目前掌握哪些可以直接应用在工作中的硬技能？</div>
+<div class="q-excerpt">不是"学过"，而是"用过且能出活"——你拿什么证明自己上手就能干？</div>
+<div class="q-meta"><span class="q-tag">硬技能</span><span class="q-tag">即战力</span><span>3 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的是你的"即战力"——哪些技能是入职第一天就能用的？好的回答要区分三个层次：1）了解层——"我学过Excel"≠会做数据透视表和VLOOKUP；2）会用层——能完成具体任务，如"我可以用Excel做销售漏斗分析和周报自动生成"；3）精通层——能教别人、能优化流程，如"我搭建过自动化的数据看板，把原本2小时的报表缩减到15分钟"。尽量用第2、3层来回答，并且每个技能配上一个你实际使用过的场景。</p>
+<div class="answer-count">共 3 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">10</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">请列举两项你最熟练、能直接支撑岗位工作的专业技能。</div>
+<div class="q-excerpt">两项就够了，但要说到深——深度比广度更能证明你的不可替代性。</div>
+<div class="q-meta"><span class="q-tag">专业技能</span><span class="q-tag">深度</span><span>2 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>限制"两项"是为了逼你选出最核心的能力，而非罗列一堆泛泛而谈的技能。好的回答标准：1）够具体——"数据分析能力"太泛，"能通过关键词搜索量和竞争度数据判断选品可行性"更精准；2）够深入——不只说会什么，还要说清楚熟练到什么程度，比如"独立完成过3次全流程选品分析，准确率超过70%"；3）够匹配——这两项技能必须和岗位直接相关，而不是"我会弹吉他"这种无关技能。能在两项技能上讲出深度的人，比列出十项泛泛技能的人更有竞争力。</p>
+<div class="answer-count">共 2 条回答</div>
+</div>
+</div>
+</div>
+</div>
+<div class="back-wrap">
+<a class="back-btn" href="index.html">返回冰山</a>
+</div>
+<script>
+function toggleAnswer(head){var body=head.nextElementSibling;body.classList.toggle('open');}
+function submitQuestion(){var input=document.getElementById('questionInput');var text=input.value.trim();if(!text)return;var card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-head" onclick="toggleAnswer(this)"><div class="q-vote"><span class="num">0</span><span class="label">赞同</span></div><div class="q-info"><div class="q-title">'+text.replace(/</g,'&lt;')+'</div><div class="q-meta"><span class="q-tag">新提问</span><span>等待回答</span></div></div></div><div class="q-body"><p style="color:rgba(140,180,220,0.5)">暂无回答，期待你的见解…</p></div>';var list=document.getElementById('qList');list.insertBefore(card,list.firstChild);input.value='';}
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>职业价值观 - 冰山理论</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#0a1628 0%,#0f2240 100%);color:#c8e0f8;padding:0}
+.header{text-align:center;padding:40px 20px 20px}
+.header h1{font-size:42px;color:#a0dcff;letter-spacing:4px;text-shadow:0 0 25px rgba(120,200,255,0.5)}
+.header p{font-size:14px;color:rgba(200,220,245,0.8);margin-top:8px}
+.container{max-width:800px;margin:20px auto;padding:0 20px 60px}
+.ask-box{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.25);border-radius:12px;padding:20px;margin-bottom:30px}
+.ask-box textarea{width:100%;min-height:80px;background:rgba(5,20,45,0.7);border:1px solid rgba(100,180,255,0.2);border-radius:8px;padding:12px;color:#c8e0f8;font-size:14px;font-family:inherit;resize:vertical;outline:none;transition:border 0.3s}
+.ask-box textarea:focus{border-color:rgba(100,180,255,0.5)}
+.ask-box textarea::placeholder{color:rgba(140,180,220,0.4)}
+.ask-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tag-hint{font-size:14px;color:rgba(170,210,240,0.65)}
+.ask-btn{padding:8px 24px;background:rgba(100,180,255,0.2);border:1px solid rgba(100,180,255,0.4);border-radius:6px;color:#a0dcff;font-size:14px;cursor:pointer;transition:all 0.3s}
+.ask-btn:hover{background:rgba(100,180,255,0.35);border-color:rgba(100,180,255,0.7)}
+.q-list{display:flex;flex-direction:column;gap:16px}
+.q-card{background:rgba(15,35,65,0.8);border:1px solid rgba(100,180,255,0.2);border-radius:10px;overflow:hidden;transition:border 0.3s}
+.q-card:hover{border-color:rgba(100,180,255,0.4)}
+.q-head{padding:16px 20px;cursor:pointer;display:flex;align-items:flex-start;gap:14px}
+.q-vote{display:flex;flex-direction:column;align-items:center;min-width:40px;padding-top:2px}
+.q-vote .num{font-size:28px;font-weight:bold;color:#a0dcff}
+.q-vote .label{font-size:13px;color:rgba(180,210,240,0.8)}
+.q-info{flex:1}
+.q-title{font-size:20px;color:#ffffff;font-weight:bold;margin-bottom:6px}
+.q-excerpt{font-size:16px;color:rgba(210,230,255,0.85);line-height:1.6}
+.q-meta{display:flex;gap:16px;margin-top:8px;font-size:14px;color:rgba(180,210,240,0.75)}
+.q-tag{display:inline-block;padding:2px 8px;background:rgba(100,180,255,0.1);border:1px solid rgba(100,180,255,0.2);border-radius:4px;font-size:13px;color:rgba(150,210,255,0.9)}
+.q-body{padding:0 20px 16px 74px;display:none}
+.q-body.open{display:block}
+.q-body p{font-size:17px;line-height:1.9;color:#e8f4ff}
+.answer-count{font-size:14px;color:rgba(130,200,255,0.7);margin-top:10px}
+.follow-up{margin-top:12px;padding:12px 16px;background:rgba(100,180,255,0.06);border-left:3px solid rgba(100,180,255,0.3);border-radius:0 6px 6px 0}
+.follow-up .fu-title{font-size:13px;font-weight:bold;color:#a0dcff;margin-bottom:8px}
+.follow-up .fu-item{font-size:16px;color:rgba(220,235,255,0.9);line-height:1.7;padding-left:14px;position:relative}
+.follow-up .fu-item::before{content:"→";position:absolute;left:0;color:rgba(100,180,255,0.5)}
+.back-wrap{text-align:center;padding-bottom:40px}
+.back-btn{display:inline-block;padding:10px 30px;background:rgba(100,180,255,0.15);border:1px solid rgba(100,180,255,0.4);border-radius:8px;color:#a0dcff;font-size:15px;cursor:pointer;text-decoration:none;transition:all 0.3s;letter-spacing:2px}
+.back-btn:hover{background:rgba(100,180,255,0.3);border-color:rgba(100,180,255,0.7)}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>职业价值观</h1>
+<p>对工作意义与职业发展的核心判断标准，驱动职业选择</p>
+</div>
+<div class="container">
+<div class="ask-box">
+<textarea id="questionInput" placeholder="提出一个关于职业价值观的问题…"></textarea>
+<div class="ask-row">
+<span class="tag-hint">提问后将显示在下方列表</span>
+<button class="ask-btn" onclick="submitQuestion()">提问</button>
+</div>
+</div>
+<div class="q-list" id="qList">
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">10</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">你在学习中，有没有一件事是一开始做得很普通，但后来明显变好的？你是怎么做到的？</div>
+<div class="q-excerpt">从普通到出色，背后是方法还是坚持？这道题揭示你的成长模式。</div>
+<div class="q-meta"><span class="q-tag">成长</span><span class="q-tag">方法论</span><span>3 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的核心是：你是否有主动优化方法论的意识。单纯靠重复刷题变好，说明有毅力但缺方法意识；能总结出方法并迁移到其他领域，说明具备元认知能力。回答时重点描述：1）具体什么事——越具体越真实；2）"变好"的判断标准——是感觉还是数据？3）过程中的关键转折点——是什么让你从"普通"跳到"变好"？</p>
+<div class="follow-up">
+<div class="fu-title">追问</div>
+<div class="fu-item">变好的过程中，你有没有总结过方法？还是只是重复刷题？</div>
+<div class="fu-item">如果老师没要求，你会主动去查更高效的方法吗？</div>
+<div class="fu-item">你会用分数、排名、正确率这些数字判断自己进步了吗？</div>
+</div>
+<div class="answer-count">共 3 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">7</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">有没有一次，小组任务里有人偷懒、进度慢，最后结果要你兜底的情况？你怎么处理的？</div>
+<div class="q-excerpt">团队里遇到摆烂的人，你的反应模式比结果更能说明你的职业价值观。</div>
+<div class="q-meta"><span class="q-tag">团队</span><span class="q-tag">责任感</span><span>2 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的是：面对不公平分工时，你的价值排序是什么——是"公平优先"还是"结果优先"？最好的回答不是"我默默扛下来"，而是展现你既保证了结果，又尝试解决了根源问题。真正有职业素养的人会：1）先确保任务完成，不让集体受损；2）事后与对方沟通分工问题，避免下次重蹈覆辙；3）必要时向团队或上级反馈，而非一直隐忍。</p>
+<div class="follow-up">
+<div class="fu-title">追问</div>
+<div class="fu-item">你会抱怨，还是优先保证任务完成？</div>
+<div class="fu-item">你会主动想办法补位，还是等别人安排？</div>
+</div>
+<div class="answer-count">共 2 条回答</div>
+</div>
+</div>
+<div class="q-card">
+<div class="q-head" onclick="toggleAnswer(this)">
+<div class="q-vote"><span class="num">4</span><span class="label">赞同</span></div>
+<div class="q-info">
+<div class="q-title">生活里你有没有给自己定过小目标？比如减肥、攒钱、早睡、练技能，最后做到了吗？</div>
+<div class="q-excerpt">自驱力的试金石——没有外部约束时，你能否自我管理并坚持到底？</div>
+<div class="q-meta"><span class="q-tag">自驱力</span><span class="q-tag">目标管理</span><span>2 条回答</span></div>
+</div>
+</div>
+<div class="q-body">
+<p>这道题考察的是：在无人监督的场景下，你的目标感和执行力如何。能做到的人通常具备三个特征：1）把大目标拆成可量化的小节点——"减肥10斤"变成"每周跑步3次+每天热量控制在1800卡"；2）建立了反馈机制——用数据追踪进度而非凭感觉；3）接受波动但不放弃——偶尔中断不等于失败，关键是能否快速恢复节奏。做不到也不丢人，但能诚实分析原因比找借口更有价值。</p>
+<div class="follow-up">
+<div class="fu-title">追问</div>
+<div class="fu-item">过程枯燥重复的时候，你怎么坚持？</div>
+<div class="fu-item">如果没达到预期，你会找原因还是找借口？</div>
+<div class="fu-item">你会记录天数、次数、成果这类数据吗？</div>
+</div>
+<div class="answer-count">共 2 条回答</div>
+</div>
+</div>
+</div>
+</div>
+<div class="back-wrap">
+<a class="back-btn" href="index.html">返回冰山</a>
+</div>
+<script>
+function toggleAnswer(head){var body=head.nextElementSibling;body.classList.toggle('open');}
+function submitQuestion(){var input=document.getElementById('questionInput');var text=input.value.trim();if(!text)return;var card=document.createElement('div');card.className='q-card';card.innerHTML='<div class="q-head" onclick="toggleAnswer(this)"><div class="q-vote"><span class="num">0</span><span class="label">赞同</span></div><div class="q-info"><div class="q-title">'+text.replace(/</g,'&lt;')+'</div><div class="q-meta"><span class="q-tag">新提问</span><span>等待回答</span></div></div></div><div class="q-body"><p style="color:rgba(140,180,220,0.5)">暂无回答，期待你的见解…</p></div>';var list=document.getElementById('qList');list.insertBefore(card,list.firstChild);input.value='';}
+</script>
+</body>
+</html>
